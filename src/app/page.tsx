@@ -203,7 +203,7 @@ export default function LandingPage() {
         {
           text: "Schedule Demo",          href: "#contact"}
       ]}
-      buttonAnimation="bounce-effect"
+      buttonAnimation="slide-up"
     />
   </div>
 
