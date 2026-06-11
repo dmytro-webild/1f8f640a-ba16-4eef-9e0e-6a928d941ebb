@@ -2,16 +2,17 @@
 
 import { ThemeProvider } from "@/providers/themeProvider/ThemeProvider";
 import ReactLenis from "lenis/react";
-import ContactCTA from '@/components/sections/contact/ContactCTA';
-import FaqSplitText from '@/components/sections/faq/FaqSplitText';
+import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
+import FaqSplitMedia from '@/components/sections/faq/FaqSplitMedia';
 import FeatureCardTwelve from '@/components/sections/feature/FeatureCardTwelve';
-import FooterBaseReveal from '@/components/sections/footer/FooterBaseReveal';
+import FooterCard from '@/components/sections/footer/FooterCard';
 import HeroBillboardRotatedCarousel from '@/components/sections/hero/HeroBillboardRotatedCarousel';
 import MediaAbout from '@/components/sections/about/MediaAbout';
 import MetricCardTwo from '@/components/sections/metrics/MetricCardTwo';
 import NavbarStyleCentered from '@/components/navbar/NavbarStyleCentered/NavbarStyleCentered';
 import SocialProofOne from '@/components/sections/socialProof/SocialProofOne';
-import TestimonialCardOne from '@/components/sections/testimonial/TestimonialCardOne';
+import TestimonialCardTen from '@/components/sections/testimonial/TestimonialCardTen';
+import { Twitter, Linkedin, Facebook } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -144,27 +145,31 @@ export default function LandingPage() {
   </div>
 
   <div id="testimonials" data-section="testimonials">
-      <TestimonialCardOne
+      <TestimonialCardTen
       animationType="slide-up"
       textboxLayout="default"
-      gridVariant="uniform-all-items-equal"
       useInvertedBackground={true}
       testimonials={[
         {
           id: "testimonial-1",          name: "Sarah Johnson",          role: "CISO",          company: "GlobalDefense Solutions",          rating: 5,
-          imageSrc: "http://img.b2bpic.net/free-photo/specialist-sitting-desk-using-tablet-inspect-solar-plant-machinery_482257-119917.jpg",          imageAlt: "Sarah Johnson, CISO"},
+          title: "Noyd's Solution is Unmatched",          quote: "Noyd's quantum-resistant encryption framework provides a level of security that is unmatched in the industry. It's truly future-proofing our defenses."
+        },
         {
           id: "testimonial-2",          name: "Michael Chen",          role: "Gov. Security Director",          company: "Sentinel Government Services",          rating: 5,
-          imageSrc: "http://img.b2bpic.net/free-photo/general-wearing-uniform-low-angle_23-2149742898.jpg",          imageAlt: "Michael Chen, Government Security Director"},
+          title: "Seamless Integration, Robust Protection",          quote: "The integration with our existing systems was seamless, and the robust protection against quantum threats gives us immense peace of mind."
+        },
         {
           id: "testimonial-3",          name: "Emily Rodriguez",          role: "VP of Engineering",          company: "Apex Financial Group",          rating: 5,
-          imageSrc: "http://img.b2bpic.net/free-photo/bearded-young-man-casual-shirt-standing-with-laptop-hands_93675-134479.jpg",          imageAlt: "Emily Rodriguez, VP of Engineering"},
+          title: "High Performance, Zero Compromise",          quote: "We needed high performance without compromising security. Noyd delivered exactly that, even in our high-throughput financial environment."
+        },
         {
           id: "testimonial-4",          name: "David Kim",          role: "IT Director",          company: "DataGuardian Enterprise",          rating: 5,
-          imageSrc: "http://img.b2bpic.net/free-photo/closeup-portrait-caucasian-happy-teacher-glasses_74855-9736.jpg",          imageAlt: "David Kim, IT Director"},
+          title: "Ahead of the Curve",          quote: "Noyd keeps us ahead of regulatory compliance and emerging threats. Their technology is truly next-gen and reliable."
+        },
         {
           id: "testimonial-5",          name: "Jessica Lee",          role: "CTO",          company: "QuantumCore Innovations",          rating: 5,
-          imageSrc: "http://img.b2bpic.net/free-photo/multiethnic-team-sharing-ideas-about-industrial-project-using-two-monitors-with-d-gears-metalic_482257-2641.jpg",          imageAlt: "Jessica Lee, CTO"},
+          title: "Innovation and Trust Combined",          quote: "Working with Noyd, we've found a partner that combines cryptographic innovation with unwavering trustworthiness. Highly recommended."
+        },
       ]}
       title="What Our Partners Say"
       description="Hear from CISOs, Government Security Directors, and FinTech VPs of Engineering on how Noyd transformed their security posture."
@@ -172,10 +177,10 @@ export default function LandingPage() {
   </div>
 
   <div id="faq" data-section="faq">
-      <FaqSplitText
+      <FaqSplitMedia
       useInvertedBackground={false}
-      sideTitle="Frequently Asked Questions"
-      sideDescription="Find answers to common questions about Noyd's technology, deployment, and compliance."
+      title="Frequently Asked Questions"
+      description="Find answers to common questions about Noyd's technology, deployment, and compliance."
       faqs={[
         {
           id: "faq-1",          title: "What makes Noyd's encryption quantum-resistant?",          content: "Noyd employs a unique 11-layer Hybrid KEM framework that combines established classical cryptography with cutting-edge Post-Quantum Cryptography (PQC) algorithms like ML-KEM and CRYSTALS-Dilithium, ensuring robust security against current and future quantum threats."},
@@ -187,40 +192,39 @@ export default function LandingPage() {
           id: "faq-4",          title: "Can Noyd integrate with our existing infrastructure?",          content: "Yes, Noyd is built for seamless integration with diverse legacy and modern systems. Our API-first approach and extensive documentation facilitate smooth deployment into your current cryptographic infrastructure."},
       ]}
       faqsAnimation="slide-up"
-      textPosition="left"
+      mediaPosition="right"
+      mediaAnimation="slide-up"
     />
   </div>
 
   <div id="contact" data-section="contact">
-      <ContactCTA
+      <ContactSplitForm
       useInvertedBackground={true}
-      background={{
-        variant: "radial-gradient"}}
-      tag="Get in Touch"
       title="Request an Enterprise Demo"
       description="Discover how Noyd can future-proof your organization's critical data. Our experts are ready to provide a tailored demonstration and discuss your specific security needs. By scheduling a demo, you agree to our privacy policy and terms of service."
-      buttons={[
-        {
-          text: "Schedule Demo",          href: "#contact"}
+      inputs={[
+        { name: "name", type: "text", placeholder: "Full Name", required: true },
+        { name: "email", type: "email", placeholder: "Work Email", required: true },
+        { name: "company", type: "text", placeholder: "Company Name" }
       ]}
-      buttonAnimation="slide-up"
+      textarea={{
+        name: "message",        placeholder: "Your Message / Specific Needs",        rows: 5
+      }}
+      buttonText="Schedule Demo"
+      mediaAnimation="slide-up"
+      mediaPosition="right"
     />
   </div>
 
   <div id="footer" data-section="footer">
-      <FooterBaseReveal
+      <FooterCard
       logoText="Noyd"
-      columns={[
-        {
-          title: "Legal",          items: [
-            {
-              label: "Privacy Policy",              href: "#"},
-            {
-              label: "Terms of Service",              href: "#"}
-          ]
-        }
-      ]}
       copyrightText="© 2024 Noyd. All rights reserved."
+      socialLinks={[
+        { icon: Twitter, href: "#", ariaLabel: "Twitter" },
+        { icon: Linkedin, href: "#", ariaLabel: "LinkedIn" },
+        { icon: Facebook, href: "#", ariaLabel: "Facebook" }
+      ]}
     />
   </div>
       </ReactLenis>
