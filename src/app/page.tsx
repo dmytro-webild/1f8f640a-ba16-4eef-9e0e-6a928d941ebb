@@ -2,10 +2,10 @@
 
 import { ThemeProvider } from "@/providers/themeProvider/ThemeProvider";
 import ReactLenis from "lenis/react";
-import ContactCenter from '@/components/sections/contact/ContactCenter';
-import FaqBase from '@/components/sections/faq/FaqBase';
+import ContactCTA from '@/components/sections/contact/ContactCTA';
+import FaqSplitText from '@/components/sections/faq/FaqSplitText';
 import FeatureCardTwelve from '@/components/sections/feature/FeatureCardTwelve';
-import FooterLogoReveal from '@/components/sections/footer/FooterLogoReveal';
+import FooterBaseReveal from '@/components/sections/footer/FooterBaseReveal';
 import HeroBillboardRotatedCarousel from '@/components/sections/hero/HeroBillboardRotatedCarousel';
 import MediaAbout from '@/components/sections/about/MediaAbout';
 import MetricCardTwo from '@/components/sections/metrics/MetricCardTwo';
@@ -172,9 +172,10 @@ export default function LandingPage() {
   </div>
 
   <div id="faq" data-section="faq">
-      <FaqBase
-      textboxLayout="default"
+      <FaqSplitText
       useInvertedBackground={false}
+      sideTitle="Frequently Asked Questions"
+      sideDescription="Find answers to common questions about Noyd's technology, deployment, and compliance."
       faqs={[
         {
           id: "faq-1",          title: "What makes Noyd's encryption quantum-resistant?",          content: "Noyd employs a unique 11-layer Hybrid KEM framework that combines established classical cryptography with cutting-edge Post-Quantum Cryptography (PQC) algorithms like ML-KEM and CRYSTALS-Dilithium, ensuring robust security against current and future quantum threats."},
@@ -185,33 +186,41 @@ export default function LandingPage() {
         {
           id: "faq-4",          title: "Can Noyd integrate with our existing infrastructure?",          content: "Yes, Noyd is built for seamless integration with diverse legacy and modern systems. Our API-first approach and extensive documentation facilitate smooth deployment into your current cryptographic infrastructure."},
       ]}
-      title="Frequently Asked Questions"
-      description="Find answers to common questions about Noyd's technology, deployment, and compliance."
       faqsAnimation="slide-up"
+      textPosition="left"
     />
   </div>
 
   <div id="contact" data-section="contact">
-      <ContactCenter
+      <ContactCTA
       useInvertedBackground={true}
       background={{
         variant: "radial-gradient"}}
       tag="Get in Touch"
       title="Request an Enterprise Demo"
-      description="Discover how Noyd can future-proof your organization's critical data. Our experts are ready to provide a tailored demonstration and discuss your specific security needs."
-      inputPlaceholder="Your Email Address"
-      buttonText="Schedule Demo"
-      termsText="By scheduling a demo, you agree to our privacy policy and terms of service."
+      description="Discover how Noyd can future-proof your organization's critical data. Our experts are ready to provide a tailored demonstration and discuss your specific security needs. By scheduling a demo, you agree to our privacy policy and terms of service."
+      buttons={[
+        {
+          text: "Schedule Demo",          href: "#contact"}
+      ]}
+      buttonAnimation="bounce-effect"
     />
   </div>
 
   <div id="footer" data-section="footer">
-      <FooterLogoReveal
+      <FooterBaseReveal
       logoText="Noyd"
-      leftLink={{
-        text: "Privacy Policy",        href: "#"}}
-      rightLink={{
-        text: "Terms of Service",        href: "#"}}
+      columns={[
+        {
+          title: "Legal",          items: [
+            {
+              label: "Privacy Policy",              href: "#"},
+            {
+              label: "Terms of Service",              href: "#"}
+          ]
+        }
+      ]}
+      copyrightText="© 2024 Noyd. All rights reserved."
     />
   </div>
       </ReactLenis>
