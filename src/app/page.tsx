@@ -146,7 +146,6 @@ export default function LandingPage() {
 
   <div id="testimonials" data-section="testimonials">
       <TestimonialCardTen
-      animationType="slide-up"
       textboxLayout="default"
       useInvertedBackground={true}
       testimonials={[
