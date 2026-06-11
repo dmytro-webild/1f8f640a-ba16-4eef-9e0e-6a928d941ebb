@@ -151,23 +151,23 @@ export default function LandingPage() {
       useInvertedBackground={true}
       testimonials={[
         {
-          id: "testimonial-1",          name: "Sarah Johnson",          role: "CISO",          company: "GlobalDefense Solutions",          rating: 5,
+          id: "testimonial-1",          name: "Sarah Johnson",          role: "CISO",          rating: 5,
           title: "Noyd's Solution is Unmatched",          quote: "Noyd's quantum-resistant encryption framework provides a level of security that is unmatched in the industry. It's truly future-proofing our defenses."
         },
         {
-          id: "testimonial-2",          name: "Michael Chen",          role: "Gov. Security Director",          company: "Sentinel Government Services",          rating: 5,
+          id: "testimonial-2",          name: "Michael Chen",          role: "Gov. Security Director",          rating: 5,
           title: "Seamless Integration, Robust Protection",          quote: "The integration with our existing systems was seamless, and the robust protection against quantum threats gives us immense peace of mind."
         },
         {
-          id: "testimonial-3",          name: "Emily Rodriguez",          role: "VP of Engineering",          company: "Apex Financial Group",          rating: 5,
+          id: "testimonial-3",          name: "Emily Rodriguez",          role: "VP of Engineering",          rating: 5,
           title: "High Performance, Zero Compromise",          quote: "We needed high performance without compromising security. Noyd delivered exactly that, even in our high-throughput financial environment."
         },
         {
-          id: "testimonial-4",          name: "David Kim",          role: "IT Director",          company: "DataGuardian Enterprise",          rating: 5,
+          id: "testimonial-4",          name: "David Kim",          role: "IT Director",          rating: 5,
           title: "Ahead of the Curve",          quote: "Noyd keeps us ahead of regulatory compliance and emerging threats. Their technology is truly next-gen and reliable."
         },
         {
-          id: "testimonial-5",          name: "Jessica Lee",          role: "CTO",          company: "QuantumCore Innovations",          rating: 5,
+          id: "testimonial-5",          name: "Jessica Lee",          role: "CTO",          rating: 5,
           title: "Innovation and Trust Combined",          quote: "Working with Noyd, we've found a partner that combines cryptographic innovation with unwavering trustworthiness. Highly recommended."
         },
       ]}
@@ -194,6 +194,7 @@ export default function LandingPage() {
       faqsAnimation="slide-up"
       mediaPosition="right"
       mediaAnimation="slide-up"
+      textboxLayout="default"
     />
   </div>
 
